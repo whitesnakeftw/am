@@ -17,13 +17,17 @@ MK_USER_AGENT = f"MandraKodi2@@{VERSION}@@{PASSWORD}@@{DEVICE_ID}"
 HEADERS = {"User-Agent": MK_USER_AGENT}
 
 
+def fix_api_url(url: str) -> str:
+    return url.replace('filter.php', 'filter_new.php')
+
+
 def getAmChannelsDict() -> dict:
     try:
-        home_dict = requests.get(HOME_URL, headers=HEADERS).json()
+        home_dict = requests.get(fix_api_url(HOME_URL), headers=HEADERS).json()
         sport_url = next((i for i in home_dict["items"] if i["info"].lower() == 'sport'))["externallink"]
-        sport_dict = requests.get(sport_url, headers=HEADERS).json()
+        sport_dict = requests.get(fix_api_url(sport_url), headers=HEADERS).json()
         last_minute_url = next((i for i in sport_dict["items"] if i["info"].lower() == 'last minute'))["externallink"]
-        last_minute_dict = requests.get(last_minute_url, headers=HEADERS).json()
+        last_minute_dict = requests.get(fix_api_url(last_minute_url), headers=HEADERS).json()
         print('DEBUG:\n', last_minute_dict)
         return last_minute_dict
     except Exception as e:

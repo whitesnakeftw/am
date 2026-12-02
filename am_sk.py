@@ -100,8 +100,12 @@ def match_channel(title):
     return None
 
 
+def fix_api_url(url: str) -> str:
+    return url.replace('filter.php', 'filter_new.php')
+
+
 def resolve_channel(channel_id):
-    res = requests.get(f'https://test34344.herokuapp.com/filter.php?numTest=A1A159S&id={channel_id}', headers={"User-Agent": MK_USER_AGENT})
+    res = requests.get(fix_api_url(f'https://test34344.herokuapp.com/filter.php?numTest=A1A159S&id={channel_id}'), headers={"User-Agent": MK_USER_AGENT})
     try:
         base64_data = res.json()["data"]
     except KeyError:
@@ -137,14 +141,14 @@ def extract_with_regex(text):
 
 def fetch_amstaff_channels():
     r_tv = requests.get(
-        AMSTAFF_URL,
+        fix_api_url(AMSTAFF_URL),
         headers={"User-Agent": MK_USER_AGENT},
         params={"numTest": "A1A260"},
         timeout=15
     )
 
     r_sport = requests.get(
-        AMSTAFF_URL,
+        fix_api_url(AMSTAFF_URL),
         headers={"User-Agent": MK_USER_AGENT},
         params={"numTest": "A1A165"},
         timeout=15
