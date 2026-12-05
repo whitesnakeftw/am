@@ -48,9 +48,10 @@ jobs:
       - name: Run events scraper
         env:
           GITHUB_WORKSPACE: ${{ github.workspace }}
-          USER: ${{ secrets.USER }}
-          PASSWORD: ${{ secrets.PASSWORD }}
-          URL: ${{ secrets.URL }}
+          # USER: ${{ secrets.USER }}
+          # PASSWORD: ${{ secrets.PASSWORD }}
+          # URL: ${{ secrets.URL }}
+          MK_PW: ${{ secrets.MK_PW }}
         run: |
           .venv/bin/python events.py
       
