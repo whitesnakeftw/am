@@ -14,7 +14,7 @@ PASSWORD = os.getenv("MK_PW")
 DEVICE_ID = "2K1WPN"
 VERSION = "2.0.0"
 MK_USER_AGENT = f"MandraKodi2@@{VERSION}@@{PASSWORD}@@{DEVICE_ID}"
-HEADERS = {"User-Agent": MK_USER_AGENT}
+HEADERS = {"User-Agent": MK_USER_AGENT, "X-Forwarded-For": "89.119.255.255"}
 
 
 def fix_api_url(url: str) -> str:
